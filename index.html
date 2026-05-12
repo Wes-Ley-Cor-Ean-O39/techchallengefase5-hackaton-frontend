@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hackaton Fase 5</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="authView" class="auth-view">
+      <div class="auth-visual">
+        <div class="brand-lockup">
+          <span class="brand-mark">IA</span>
+          <div>
+            <h1>Hackaton Fase 5</h1>
+            <p>AWS Architecture + Saga Pattern + IA</p>
+          </div>
+        </div>
+        <div class="signal-board">
+          <span>API Gateway</span>
+          <span>Kong</span>
+          <span>EKS</span>
+          <span>SQS</span>
+          <span>OpenAI</span>
+          <span>S3 Reports</span>
+        </div>
+      </div>
+
+      <main class="auth-card">
+        <div class="auth-header">
+          <div>
+            <p class="eyebrow">Acesso</p>
+            <h2 id="authTitle">Entrar</h2>
+          </div>
+          <button id="configBtn" class="icon-button" title="Ambiente">⚙</button>
+        </div>
+
+        <div class="tabs">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="signupTab" class="tab">Cadastro</button>
+        </div>
+
+        <label>
+          CPF
+          <input id="cpf" inputmode="numeric" autocomplete="username" value="48976421833" />
+        </label>
+        <label>
+          Senha
+          <input id="password" type="password" autocomplete="current-password" value="senha_admin" />
+        </label>
+        <div id="signupFields" class="signup-fields hidden">
+          <label>
+            Nome
+            <input id="name" autocomplete="name" value="Usuario Hackaton" />
+          </label>
+          <label>
+            E-mail
+            <input id="email" type="email" autocomplete="email" value="hackaton@example.com" />
+          </label>
+        </div>
+        <button id="authBtn" class="primary-button">Entrar</button>
+        <p id="authState" class="state-line">Sessão não iniciada.</p>
+      </main>
+    </section>
+
+    <main id="appView" class="app-view hidden">
+      <header class="topbar">
+        <div class="brand-lockup compact">
+          <span class="brand-mark">IA</span>
+          <div>
+            <h1>Hackaton Fase 5</h1>
+            <p id="pipelineStatus">Pronto</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="configBtnApp" class="secondary-button">Ambiente</button>
+          <button id="logoutBtn" class="secondary-button">Sair</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="upload-band">
+          <div>
+            <p class="eyebrow">Novo envio</p>
+            <h2>Enviar arquitetura</h2>
+          </div>
+          <span id="uploadBadge" class="badge">Aguardando</span>
+          <label class="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" />
+            <span class="drop-icon">↑</span>
+            <strong id="fileName">Selecionar PDF ou imagem</strong>
+            <small id="fileMeta">Até 10 MB</small>
+          </label>
+          <button id="uploadBtn" class="primary-button">Enviar para análise</button>
+        </section>
+
+        <section class="status-band">
+          <div class="status-header">
+            <div>
+              <p class="eyebrow">Acompanhamento</p>
+              <h2>Status e relatório</h2>
+            </div>
+            <button id="refreshBtn" class="icon-button" title="Atualizar">↻</button>
+          </div>
+          <label>
+            Upload ID
+            <input id="lookupUploadId" placeholder="cole um uploadId" />
+          </label>
+          <button id="lookupBtn" class="secondary-button">Consultar</button>
+          <ol class="timeline">
+            <li id="stepReceived">Recebido</li>
+            <li id="stepAnalyzed">Analisado</li>
+            <li id="stepReported">Relatório pronto</li>
+          </ol>
+        </section>
+
+        <section class="report-area">
+          <div class="report-toolbar">
+            <div>
+              <p class="eyebrow">Mimir</p>
+              <h2>Relatório</h2>
+              <p id="reportSubtitle">Nenhum relatório carregado.</p>
+            </div>
+            <div class="report-actions">
+              <a id="markdownLink" class="secondary-button disabled" href="#" target="_blank" rel="noreferrer">Markdown</a>
+              <a id="jsonLink" class="secondary-button disabled" href="#" target="_blank" rel="noreferrer">JSON</a>
+            </div>
+          </div>
+          <article id="reportPreview" class="markdown-preview">
+            <p>O conteúdo processado aparece aqui.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="configDialog" class="config-dialog">
+      <form method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Ambiente</p>
+            <h2>Endpoints</h2>
+          </div>
+          <button class="icon-button" value="cancel" title="Fechar">×</button>
+        </div>
+        <label>
+          Auth URL
+          <input id="authUrl" type="url" />
+        </label>
+        <label>
+          Gatekeeper URL
+          <input id="gatekeeperUrl" type="url" />
+        </label>
+        <p class="hint">O front chama o presign automaticamente; esta URL é a base pública que responde em <code>/uploads</code>.</p>
+        <button id="saveConfigBtn" class="primary-button" value="default">Salvar</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
